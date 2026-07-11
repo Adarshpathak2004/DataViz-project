@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import compression from 'compression';
 import rateLimit from 'express-rate-limit';
 import ConnectDB from './config/mongo.config.js';
+import parseOrigins from './utils/parseOrigins.js';
 import passport from './config/passportconfig.js';
 import DatasetRoutes from './routes/datasetUpload.js';
 import UserRoutes from './routes/auth.route.js';
@@ -31,11 +32,6 @@ const isProduction = process.env.NODE_ENV === 'production';
 app.set('trust proxy', 1);
 app.use(helmet());
 app.use(compression());
-
-const parseOrigins = (value) => (value || '')
-    .split(',')
-    .map((entry) => entry.trim().replace(/\/$/, ''))
-    .filter(Boolean);
 
 const allowedOrigins = [
     ...parseOrigins(process.env.CLIENT_URL),
