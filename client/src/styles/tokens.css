@@ -1,0 +1,79 @@
+/*
+ * DataViz design tokens.
+ * Tailwind v4 turns every `--color-*` / `--font-*` key below into a real CSS
+ * custom property AND a matching utility class (bg-background, text-muted-
+ * foreground, ...). The `.dark` block re-defines the same custom properties
+ * at runtime, so every utility that reads them repaints on theme toggle —
+ * no dark: variants needed on the components themselves.
+ */
+
+@theme {
+  --font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  --color-background: #f8f9fb;
+  --color-background-subtle: #eef0f4;
+  --color-foreground: #12141a;
+
+  --color-card: #ffffff;
+  --color-card-hover: #f5f6f8;
+
+  --color-muted: #eef0f4;
+  --color-muted-foreground: #5b6371;
+  --color-faint-foreground: #8a93a3;
+
+  --color-border: #e3e6eb;
+  --color-border-strong: #c9ceda;
+
+  --color-primary: #3b57f5;
+  --color-primary-hover: #2e45e0;
+  --color-primary-foreground: #ffffff;
+  --color-primary-wash: #e9ecfe;
+
+  --color-accent: #0ea5a5;
+  --color-accent-wash: #e1f5f3;
+
+  --color-success: #17825a;
+  --color-success-wash: #e7f6ee;
+  --color-warning: #b4740a;
+  --color-warning-wash: #fdf3df;
+  --color-danger: #d1352b;
+  --color-danger-wash: #fceae8;
+
+  --shadow-card: 0 1px 2px rgba(16, 20, 30, 0.04), 0 6px 20px rgba(16, 20, 30, 0.06);
+  --shadow-popover: 0 4px 12px rgba(16, 20, 30, 0.10), 0 16px 40px rgba(16, 20, 30, 0.12);
+}
+
+.dark {
+  --color-background: #0a0c10;
+  --color-background-subtle: #0e1116;
+  --color-foreground: #edeff3;
+
+  --color-card: #131720;
+  --color-card-hover: #181d28;
+
+  --color-muted: #171b23;
+  --color-muted-foreground: #9aa3b2;
+  --color-faint-foreground: #6b7383;
+
+  --color-border: #232833;
+  --color-border-strong: #333a48;
+
+  --color-primary: #7c8cff;
+  --color-primary-hover: #96a3ff;
+  --color-primary-foreground: #0a0c10;
+  --color-primary-wash: #1a2040;
+
+  --color-accent: #37d3c9;
+  --color-accent-wash: #103330;
+
+  --color-success: #3fcb8b;
+  --color-success-wash: #123024;
+  --color-warning: #e4a63a;
+  --color-warning-wash: #2e2313;
+  --color-danger: #f0685d;
+  --color-danger-wash: #351a18;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.4), 0 20px 48px rgba(0, 0, 0, 0.45);
+}
