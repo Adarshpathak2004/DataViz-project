@@ -10,7 +10,7 @@ passport.use(
     {
       clientID: process.env.GOOGLE_CLIENT_ID || process.env.CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || process.env.CLIENT_SECRET,
-      callbackURL: process.env.GOOGLE_CALLBACK_URL || "http://localhost:5000/auth/google/callback"
+      callbackURL:"https://dataviz-project-xbpu.onrender.com/auth/google/callback"
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
