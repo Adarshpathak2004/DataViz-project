@@ -1,6 +1,10 @@
 import express from 'express'
+import mongoose from 'mongoose'
 import cors from 'cors';
 import dotenv from 'dotenv'
+import helmet from 'helmet';
+import compression from 'compression';
+import rateLimit from 'express-rate-limit';
 import ConnectDB from './config/mongo.config.js';
 import passport from './config/passportconfig.js';
 import DatasetRoutes from './routes/datasetUpload.js';
@@ -22,25 +26,45 @@ dotenv.config();
 ConnectDB();
 
 const app=express()
+const isProduction = process.env.NODE_ENV === 'production';
+
+app.set('trust proxy', 1);
+app.use(helmet());
+app.use(compression());
 
 app.use(cors({
     origin: function (origin, callback) {
         // Allow requests with no origin (like mobile apps or curl requests)
         if (!origin) return callback(null, true);
-        
-        // Allow any localhost origin or the specific CLIENT_URL
-        if (origin.startsWith('http://localhost:') || origin === process.env.CLIENT_URL || origin === process.env.CORS_ORIGIN) {
+
+        // In development, allow any localhost origin for convenience.
+        if (!isProduction && origin.startsWith('http://localhost:')) {
             return callback(null, true);
         }
-        
+
+        if (origin === process.env.CLIENT_URL || origin === process.env.CORS_ORIGIN) {
+            return callback(null, true);
+        }
+
         return callback(new Error('Not allowed by CORS'));
     },
     credentials: true,
 }));
 
+app.use(rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 300,
+    standardHeaders: true,
+    legacyHeaders: false,
+}));
+
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use(passport.initialize());
+
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'ok' });
+});
 
 
 app.use('/api/dataset',DatasetRoutes);
@@ -65,5 +89,17 @@ const server = initializeSocket(app);
 server.listen(PORT,()=>{
     console.log(`Server is running on port ${PORT}`)
 });
+
+const shutdown = (signal) => {
+    console.log(`${signal} received: closing server gracefully`);
+    server.close(async () => {
+        await mongoose.connection.close();
+        console.log('HTTP server and MongoDB connection closed');
+        process.exit(0);
+    });
+};
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
 

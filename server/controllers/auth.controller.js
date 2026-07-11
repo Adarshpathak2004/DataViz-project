@@ -324,7 +324,12 @@ export const handleGoogleCallback=async(req,res,next)=>{
 
     const token = generateToken(user._id);
 
-    res.cookie('token', token, { httpOnly: true, secure: true, sameSite: 'strict' });
+    const isProduction = process.env.NODE_ENV === 'production';
+    res.cookie('token', token, {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? 'strict' : 'lax',
+    });
 
    const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
    res.redirect(`${clientUrl}/signin?token=${token}`);
