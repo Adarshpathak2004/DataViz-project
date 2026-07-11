@@ -32,6 +32,16 @@ app.set('trust proxy', 1);
 app.use(helmet());
 app.use(compression());
 
+const parseOrigins = (value) => (value || '')
+    .split(',')
+    .map((entry) => entry.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+
+const allowedOrigins = [
+    ...parseOrigins(process.env.CLIENT_URL),
+    ...parseOrigins(process.env.CORS_ORIGIN),
+];
+
 app.use(cors({
     origin: function (origin, callback) {
         // Allow requests with no origin (like mobile apps or curl requests)
@@ -42,7 +52,7 @@ app.use(cors({
             return callback(null, true);
         }
 
-        if (origin === process.env.CLIENT_URL || origin === process.env.CORS_ORIGIN) {
+        if (allowedOrigins.includes(origin.replace(/\/$/, ''))) {
             return callback(null, true);
         }
 
